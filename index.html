@@ -3,53 +3,340 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kegel Duro: entrenamiento del suelo pélvico para hombres</title>
-  <meta name="description" content="Kegel Duro es una app de ejercicios de suelo pélvico para hombres: un programa de 90 días con sesiones guiadas, privado y sin anuncios.">
+  <title>Kegel Duro: entrena tu suelo pélvico y dura más</title>
+  <meta name="description" content="Kegel Duro es una app de ejercicios de suelo pélvico para hombres: más control al eyacular, apoyo a la firmeza y menos goteo, con un programa guiado de 90 días.">
+  <meta name="theme-color" content="#e8781a">
   <link rel="icon" href="favicon.png">
   <link rel="alternate" hreflang="en" href="en/">
+  <link rel="preload" href="fonts/800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Íconos (Phosphor bold, trazados simples) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" d="M40 136l56 56L216 72"/></symbol>
+    <symbol id="i-x" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" d="M64 64l128 128M192 64L64 192"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M152 24l-24 88h64L104 232l24-88H64z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M128 232c-44 0-72-30-72-68 0-52 48-76 56-132 40 24 88 72 88 132 0 38-28 68-72 68z"/><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M128 232c-18 0-30-14-30-30 0-24 30-40 30-40s30 16 30 40c0 16-12 30-30 30z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M128 24s-72 78-72 132a72 72 0 0 0 144 0c0-54-72-132-72-132z"/><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" d="M84 100l88 88"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256"><rect x="44" y="104" width="168" height="120" rx="16" fill="none" stroke="currentColor" stroke-width="20"/><path fill="none" stroke="currentColor" stroke-width="20" d="M88 104V76a40 40 0 0 1 80 0v28"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M56 184h144c-12-16-16-40-16-72a56 56 0 0 0-112 0c0 32-4 56-16 72z"/><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" d="M104 216a24 24 0 0 0 48 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" d="M24 128s40-72 104-72 104 72 104 72-40 72-104 72S24 128 24 128z"/><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" d="M48 40l160 176"/></symbol>
+    <symbol id="i-card" viewBox="0 0 256 256"><rect x="24" y="56" width="208" height="144" rx="16" fill="none" stroke="currentColor" stroke-width="20"/><path fill="none" stroke="currentColor" stroke-width="20" d="M24 100h208M64 160h32"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 256 256"><rect x="40" y="48" width="176" height="168" rx="14" fill="none" stroke="currentColor" stroke-width="20"/><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" d="M40 96h176M88 28v36M168 28v36"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M128 24l80 28v60c0 64-48 100-80 116-32-16-80-52-80-116V52z"/><path fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M92 128l26 26 46-50"/></symbol>
+    <symbol id="i-book" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round" d="M128 76c-20-24-56-32-96-28v144c40-4 76 4 96 28 20-24 56-32 96-28V48c-40-4-76 4-96 28zM128 76v144"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 256 256"><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-width="20"/><path fill="none" stroke="currentColor" stroke-width="20" d="M60 60l136 136"/></symbol>
+    <symbol id="i-star" viewBox="0 0 256 256"><path fill="currentColor" d="M128 20l32 70 76 8-57 51 16 75-67-39-67 39 16-75-57-51 76-8z"/></symbol>
+  </svg>
+
+  <div class="strip" role="note">
+    <span>7 días de Duro Pro gratis</span><span>Sin tarjeta</span><span>Cancela en 2 toques</span>
+  </div>
+
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="./"><img src="icon.png" alt="">Kegel Duro</a>
-      <a class="lang" href="en/" hreflang="en">English</a>
+      <a class="brand" href="./"><img src="icon.png" alt="">Kegel <b>Duro</b></a>
+      <div class="top-right">
+        <a class="lang" href="en/" hreflang="en">English</a>
+        <a class="btn btn-sm" href="#probar">Probar</a>
+      </div>
     </header>
 
     <main>
+      <!-- Portada -->
       <section class="hero">
-        <img src="icon.png" alt="Ícono de Kegel Duro">
-        <span class="kicker">Suelo pélvico para hombres</span>
-        <h1>Entrena el músculo que nadie te enseñó a entrenar.</h1>
-        <p>Un programa de 90 días con sesiones guiadas de pocos minutos al día. Avanzas por niveles, ves tu progreso y todo queda en privado.</p>
-        <span class="pill">Próximamente en Google Play</span>
-      </section>
+        <div class="hero-media">
+          <img src="img/athlete.webp" alt="Hombre con ropa deportiva, de pie y con los ojos cerrados" width="700" height="393" fetchpriority="high">
+          <div class="tag t1"><b>90 días</b>Programa guiado</div>
+          <div class="tag t2"><b>3 a 30 min</b>Al día, tú eliges</div>
+          <div class="tag t3"><b>Gratis</b>Para empezar</div>
+          <div class="stamp">Sin<br>anuncios</div>
+        </div>
 
-      <section class="grid">
-        <div class="card">
-          <h2>Programa de 90 días</h2>
-          <p>Sesiones cortas que se adaptan a tu nivel y a tus respuestas del inicio.</p>
-        </div>
-        <div class="card">
-          <h2>Privado de verdad</h2>
-          <p>Tus datos quedan cifrados en tu teléfono. La cuenta en la nube es opcional.</p>
-        </div>
-        <div class="card">
-          <h2>Sin anuncios</h2>
-          <p>No vendemos tus datos. Los precios se muestran antes de cualquier cobro.</p>
+        <div>
+          <div class="proof">
+            <span class="dots">●●●●●</span>
+            <span>Basado en guías de Cleveland Clinic y el NHS</span>
+          </div>
+          <p class="eyebrow">Entrenamiento del suelo pélvico para hombres</p>
+          <h1>Terminas antes de lo que quieres. Puede ser un músculo que nunca entrenaste.</h1>
+          <p class="lead">El suelo pélvico ayuda a mantener la erección y a controlar cuándo eyaculas. Casi ningún hombre sabe dónde está. Kegel Duro te enseña a encontrarlo y a entrenarlo con sesiones cortas, guiadas segundo a segundo.</p>
+
+          <div class="perks">
+            <div class="perk"><div class="ico"><svg><use href="#i-bolt"/></svg></div>Más control al eyacular</div>
+            <div class="perk"><div class="ico"><svg><use href="#i-fire"/></svg></div>Apoyo a erecciones más firmes</div>
+            <div class="perk"><div class="ico"><svg><use href="#i-drop"/></svg></div>Menos goteo después de orinar</div>
+          </div>
+
+          <a class="btn btn-block" href="#probar">Empieza gratis →<small>7 días de Duro Pro sin tarjeta</small></a>
         </div>
       </section>
-
-      <div class="note">
-        <p>Kegel Duro es una app de bienestar para mayores de 18 años. No es un dispositivo médico ni sustituye la consulta con un profesional de salud.</p>
-      </div>
     </main>
+  </div>
 
+  <!-- Problemas -->
+  <section class="section alt">
+    <div class="wrap">
+      <span class="kicker">Lo que nadie te cuenta</span>
+      <h2 class="h2">¿Te pasa alguna de <em>estas cosas?</em></h2>
+      <p class="sub">Son más comunes de lo que crees y casi nadie lo habla. En todas tiene algo que ver el mismo grupo de músculos.</p>
+
+      <div class="problems">
+        <article class="problem">
+          <p class="q">"Termino demasiado rápido."</p>
+          <p>Entre el 30 % y el 40 % de los hombres tiene eyaculación precoz en algún momento. No es falta de hombría: es control, y el control se entrena.</p>
+          <p class="fix"><b>Kegel Duro:</b> ejercicios de Stamina para aprender a apretar y, sobre todo, a soltar el músculo a tiempo.</p>
+        </article>
+        <article class="problem">
+          <p class="q">"Pierdo firmeza a mitad de camino."</p>
+          <p>Los músculos del suelo pélvico ayudan a controlar el flujo de sangre al pene y a mantener la erección.</p>
+          <p class="fix"><b>Kegel Duro:</b> contracciones sostenidas que suben de nivel contigo, de Rookie a Master.</p>
+        </article>
+        <article class="problem">
+          <p class="q">"Siempre se me escapan unas gotas."</p>
+          <p>El goteo después de orinar es frecuente, sobre todo con la edad. Las guías de fisioterapia lo tratan con ejercicios del suelo pélvico.</p>
+          <p class="fix"><b>Kegel Duro:</b> pulsos rápidos y contracciones sostenidas, el tipo de ejercicio que proponen esas guías.</p>
+        </article>
+        <article class="problem">
+          <p class="q">"Hago Kegels pero no sé si lo hago bien."</p>
+          <p>Muchos hombres aprietan glúteos, barriga o muslos en vez del suelo pélvico, y así no avanzan.</p>
+          <p class="fix"><b>Kegel Duro:</b> preguntas de sí o no para encontrar el músculo y un círculo que te marca cuándo apretar y cuándo soltar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capturas -->
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Así es por dentro</span>
+      <h2 class="h2">Abres la app, sigues el círculo y listo</h2>
+      <p class="sub">Capturas reales de la app. Desliza para ver más.</p>
+
+      <div class="shots">
+        <figure class="shot"><img src="img/app-s2.webp" alt="Pantalla de sesión: círculo que indica Contrae con 2 segundos restantes" width="540" height="1238" loading="lazy"><figcaption>Sesión guiada<span>Te dice cuándo apretar y cuándo soltar</span></figcaption></figure>
+        <figure class="shot"><img src="img/app-home.webp" alt="Pantalla de inicio: día 8 de 90 del programa" width="540" height="1238" loading="lazy"><figcaption>Tu programa<span>Día a día, durante 90 días</span></figcaption></figure>
+        <figure class="shot"><img src="img/app-train.webp" alt="Pantalla Entrenar con los seis módulos" width="540" height="1238" loading="lazy"><figcaption>6 módulos<span>Kegel, Stamina, Fitness, Relax, Mind y Academy</span></figcaption></figure>
+        <figure class="shot"><img src="img/app-progress.webp" alt="Pantalla de progreso con el Duro Score" width="540" height="1238" loading="lazy"><figcaption>Tu progreso<span>Duro Score, rachas e insignias</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Línea de tiempo -->
+  <section class="section alt">
+    <div class="wrap narrow">
+      <h2 class="h2" style="text-align:left;margin-left:0">Esto es lo que haces en tus 90 días</h2>
+      <p class="sub" style="text-align:left;margin-left:0">El programa avanza en cuatro fases, una detrás de otra. Los resultados varían según la persona y la constancia.</p>
+
+      <ol class="timeline">
+        <li>
+          <span class="chip">Días 1 a 14</span>
+          <h3>Fundamentos: encuentras el músculo</h3>
+          <p>Lo aprietas y lo sueltas sin usar abdomen ni glúteos. Un tutorial de 2 minutos te ayuda a ubicarlo.</p>
+        </li>
+        <li>
+          <span class="chip">Días 15 a 30</span>
+          <h3>Control: lo manejas a voluntad</h3>
+          <p>Contracciones rápidas y lentas, con la respiración en orden. Relajar el músculo importa tanto como apretarlo.</p>
+        </li>
+        <li>
+          <span class="chip">Días 31 a 60</span>
+          <h3>Rendimiento: más fuerza y más aguante</h3>
+          <p>Sostienes más tiempo y haces más repeticiones sin cansarte.</p>
+        </li>
+        <li>
+          <span class="chip">Días 61 a 90</span>
+          <h3>Maestría: lo usas cuando importa</h3>
+          <p>Aplicas el control en la intimidad y lo mantienes como hábito. Las guías recomiendan seguir practicando después de los tres meses.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Evidencia -->
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Respaldo médico</span>
+      <h2 class="h2">"¿Esto funciona de verdad?"</h2>
+      <p class="sub">No tienes que creernos a nosotros. Esto dicen los estudios y los hospitales en los que se basa la app.</p>
+
+      <div class="evidence">
+        <article class="study">
+          <div class="big-stat">
+            <div><b>40 %</b><span>recuperó la función eréctil normal</span></div>
+            <div><b>34,5 %</b><span>mejoró su erección</span></div>
+          </div>
+          <div class="body">
+            <span class="label">Ensayo clínico</span>
+            <h3>Ejercicios del suelo pélvico para la disfunción eréctil</h3>
+            <blockquote>55 hombres con disfunción eréctil hicieron ejercicios del suelo pélvico con un fisioterapeuta y luego en casa. Tras unos seis meses, el 40 % tenía una función eréctil normal y el 34,5 % había mejorado.</blockquote>
+            <p class="who">Dorey y colaboradores<span>British Journal of General Practice, 2004 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1324914" rel="noopener">Leer el estudio</a></span></p>
+          </div>
+        </article>
+
+        <div class="stack">
+          <article class="study">
+            <div class="body">
+              <span class="label">Control</span>
+              <h3>Más control de cuándo eyaculas</h3>
+              <blockquote>Según Cleveland Clinic, los ejercicios de Kegel pueden mejorar tu rendimiento sexual al darte más control de cuándo eyaculas.</blockquote>
+              <p class="who">Cleveland Clinic<span>Kegel Exercises for Men · <a href="https://my.clevelandclinic.org/health/treatments/22211-kegel-exercises-for-men" rel="noopener">Ver fuente</a></span></p>
+            </div>
+          </article>
+          <article class="study">
+            <div class="body">
+              <span class="label">Goteo</span>
+              <h3>Una rutina para después de orinar</h3>
+              <blockquote>El servicio de fisioterapia del NHS británico recomienda ejercicios del suelo pélvico para el goteo después de orinar.</blockquote>
+              <p class="who">St George's University Hospitals, NHS<span>Pelvic Floor Exercises for Men · <a href="https://www.stgeorges.nhs.uk/wp-content/uploads/2025/06/PHP_PFEM.pdf" rel="noopener">Ver fuente</a></span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparación -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2 class="h2">Hacer Kegels a ojo no es lo mismo que entrenarlos</h2>
+      <p class="sub">Revisa estas 5 cosas antes de empezar por tu cuenta.</p>
+
+      <div class="compare">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr" style="position:absolute;left:-9999px">Qué comparamos</span></th>
+              <th scope="col" class="us"><img src="icon.png" alt="">Kegel Duro</th>
+              <th scope="col" class="them">Por tu cuenta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Sabes si aprietas el músculo correcto</td><td class="us"><span class="yes" aria-label="Sí"><svg><use href="#i-check"/></svg></span></td><td class="them"><span class="no" aria-label="No"><svg><use href="#i-x"/></svg></span></td></tr>
+            <tr><td>Tiempos exactos para apretar y soltar</td><td class="us"><span class="yes" aria-label="Sí"><svg><use href="#i-check"/></svg></span></td><td class="them"><span class="no" aria-label="No"><svg><use href="#i-x"/></svg></span></td></tr>
+            <tr><td>Subes de nivel cuando estás listo</td><td class="us"><span class="yes" aria-label="Sí"><svg><use href="#i-check"/></svg></span></td><td class="them"><span class="no" aria-label="No"><svg><use href="#i-x"/></svg></span></td></tr>
+            <tr><td>Te frena si algo duele</td><td class="us"><span class="yes" aria-label="Sí"><svg><use href="#i-check"/></svg></span></td><td class="them"><span class="no" aria-label="No"><svg><use href="#i-x"/></svg></span></td></tr>
+            <tr><td>Ves tu progreso y no pierdes la racha</td><td class="us"><span class="yes" aria-label="Sí"><svg><use href="#i-check"/></svg></span></td><td class="them"><span class="no" aria-label="No"><svg><use href="#i-x"/></svg></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Precios -->
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Precio claro</span>
+      <h2 class="h2">Sabes cuánto pagas <em>antes de empezar</em></h2>
+      <p class="sub">Empiezas gratis. Si quieres los 90 días completos, eliges un plan de Duro Pro.</p>
+
+      <div class="plans">
+        <div class="plan">
+          <h3>Mensual</h3>
+          <div class="price">US$9,99</div>
+          <div class="per">al mes</div>
+          <p>Para probar sin compromiso.</p>
+        </div>
+        <div class="plan best">
+          <span class="badge">El más elegido</span>
+          <h3>Anual</h3>
+          <div class="price">US$39,99</div>
+          <div class="per">al año · US$3,33 al mes</div>
+          <p>Cubre el programa completo y lo que sigue.</p>
+        </div>
+        <div class="plan">
+          <h3>De por vida</h3>
+          <div class="price">US$99,99</div>
+          <div class="per">un solo pago</div>
+          <p>Sin renovaciones ni cobros extra.</p>
+        </div>
+      </div>
+
+      <ul class="promises">
+        <li><svg><use href="#i-card"/></svg><span><b>7 días gratis sin tarjeta.</b> Pruebas Duro Pro sin dejar datos de pago.</span></li>
+        <li><svg><use href="#i-bell"/></svg><span><b>Te avisamos 3 días antes</b> de cada cobro. Nada de sorpresas.</span></li>
+        <li><svg><use href="#i-ban"/></svg><span><b>Cancelas en 2 toques</b> desde la app, sin llamadas ni ofertas para retenerte.</span></li>
+      </ul>
+      <p class="fineprint">Precios de referencia en dólares. Google Play te muestra el precio final en tu moneda antes de pagar.</p>
+    </div>
+  </section>
+
+  <!-- Privacidad -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark">
+        <div>
+          <span class="kicker">100 % discreto</span>
+          <h2>Nadie tiene por qué enterarse.</h2>
+        </div>
+        <ul>
+          <li><svg><use href="#i-lock"/></svg><div><b>Tus datos cifrados en tu teléfono</b><span>La cuenta en la nube es opcional. Sin cuenta, nada sale del teléfono.</span></div></li>
+          <li><svg><use href="#i-bell"/></svg><div><b>Avisos que no dicen nada</b><span>Los recordatorios solo dicen "Tu sesión de hoy".</span></div></li>
+          <li><svg><use href="#i-eye"/></svg><div><b>Sin cámara, sin micrófono, sin anuncios</b><span>No pedimos tu fecha de nacimiento y no vendemos tus datos.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Llamado final -->
+  <section class="section alt" id="probar">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2 class="h2" style="text-align:left;margin-left:0">¿Listo para entrenar <em>lo que nadie entrena?</em></h2>
+          <p class="sub" style="text-align:left;margin-left:0">Kegel Duro está en prueba cerrada y pronto llegará a Google Play. Escríbenos y te mandamos la invitación para probarla antes que nadie.</p>
+          <a class="btn btn-block" href="mailto:kegelduro@gmail.com?subject=Quiero%20probar%20Kegel%20Duro&body=Hola%2C%20quiero%20probar%20Kegel%20Duro.%20Mi%20correo%20de%20Google%20Play%20es%3A%20">Quiero probarla →<small>Disponible para Android</small></a>
+          <div class="trust">
+            <div><svg><use href="#i-card"/></svg>7 días gratis sin tarjeta</div>
+            <div><svg><use href="#i-shield"/></svg>Datos cifrados</div>
+            <div><svg><use href="#i-book"/></svg>Basado en guías médicas</div>
+          </div>
+        </div>
+        <div class="art"><img src="img/pelvis.webp" alt="Ilustración del suelo pélvico masculino" width="561" height="395" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Historias reales</span>
+      <h2 class="h2">Opiniones de usuarios</h2>
+      <p class="sub">Solo publicamos opiniones reales, con permiso de quien las escribe y sin filtrar por estrellas.</p>
+
+      <div class="reviews">
+        <div class="review empty">
+          <div class="stars"><i><svg><use href="#i-star"/></svg></i><i><svg><use href="#i-star"/></svg></i><i><svg><use href="#i-star"/></svg></i><i><svg><use href="#i-star"/></svg></i><i><svg><use href="#i-star"/></svg></i></div>
+          <h3>Todavía no hay opiniones</h3>
+          <p>La app está en prueba cerrada. Cuando la publiquemos, aquí vas a leer lo que dicen quienes la usan.</p>
+          <a class="btn btn-sm" href="#probar">Sé de los primeros</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2 class="h2">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Cuánto tiempo al día necesito?</summary><p>Tú eliges: desde 3 hasta 30 minutos. El programa se ajusta a los minutos que marques al empezar.</p></details>
+        <details><summary>¿Cuándo voy a notar algo?</summary><p>Depende de cada persona. En el estudio de Dorey los resultados se midieron tras unos seis meses de práctica, y las guías recomiendan entrenar al menos tres meses. Por eso el programa dura 90 días.</p></details>
+        <details><summary>¿Necesito crear una cuenta?</summary><p>No. Puedes usar la app sin cuenta. La cuenta sirve para respaldar tu progreso y recuperarlo si cambias de teléfono.</p></details>
+        <details><summary>¿Y si me duele?</summary><p>Detente. La app tiene un botón "Me duele" en cada sesión y, si al empezar nos cuentas que tienes molestias, te lleva por una ruta de relajación en lugar de fortalecimiento. Si el dolor sigue, consulta a un médico.</p></details>
+        <details><summary>¿Sirve si me operaron de la próstata?</summary><p>Los ejercicios del suelo pélvico se usan mucho después de esa operación, pero cada caso es distinto. Habla primero con tu médico o fisioterapeuta.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
     <footer class="foot">
       <span>© 2026 Kegel Duro</span>
       <a href="privacidad.html">Política de privacidad</a>
       <a href="terminos.html">Términos del servicio</a>
       <a href="mailto:kegelduro@gmail.com">kegelduro@gmail.com</a>
+      <span class="disc">Kegel Duro es una app de bienestar para mayores de 18 años. No es un dispositivo médico ni sustituye la consulta con un profesional de salud.</span>
     </footer>
   </div>
 </body>
